@@ -1,0 +1,15 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Kiro
+.kiro/
+
+# Secrets
+**/application.properties
+!**/application.properties.example

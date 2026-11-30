@@ -1,0 +1,64 @@
+spring.application.name=backend
+
+# ── App ──
+app.frontend-url=${FRONTEND_URL:http://localhost:3000}
+app.encryption.secret=${ENCRYPTION_SECRET:change-me}
+app.token-encryptor-password=${TOKEN_ENCRYPTOR_PASSWORD:change-me}
+app.token-encryptor-salt=deadbeef12345678
+app.cors.allowed-origins=${FRONTEND_URL:http://localhost:3000}
+
+# ── Server ──
+server.servlet.session.cookie.name=DEVPILOT_SESSION
+server.servlet.session.cookie.http-only=true
+server.servlet.session.cookie.same-site=lax
+server.servlet.session.timeout=7d
+
+# ── PostgreSQL Datasource ──
+spring.datasource.url=jdbc:postgresql://localhost:5433/devpilot
+spring.datasource.username=postgres
+spring.datasource.password=postgres
+spring.datasource.driver-class-name=org.postgresql.Driver
+
+# ── JPA / Hibernate ──
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=false
+spring.jpa.properties.hibernate.format_sql=true
+spring.jpa.open-in-view=false
+
+# ── OAuth2 Client (GitHub) ──
+spring.security.oauth2.client.registration.github.client-id=${GITHUB_CLIENT_ID:your-client-id}
+spring.security.oauth2.client.registration.github.client-secret=${GITHUB_CLIENT_SECRET:your-client-secret}
+spring.security.oauth2.client.registration.github.scope=read:user,repo
+spring.security.oauth2.client.registration.github.redirect-uri=http://localhost:8080/login/oauth2/code/github
+
+# ── CORS ──
+spring.web.cors.allowed-origins=${app.frontend-url}
+spring.web.cors.allowed-methods=GET,POST,PUT,DELETE,OPTIONS
+spring.web.cors.allowed-headers=*
+spring.web.cors.allow-credentials=true
+
+# ── Spring AI - Ollama ──
+spring.ai.ollama.base-url=${OLLAMA_BASE_URL:http://localhost:11434}
+spring.ai.ollama.chat.options.model=${OLLAMA_CHAT_MODEL:llama3.1:8b}
+spring.ai.ollama.chat.options.temperature=0.3
+spring.ai.ollama.embedding.options.model=${OLLAMA_EMBEDDING_MODEL:nomic-embed-text}
+spring.ai.ollama.init.pull-model-strategy=when_missing
+spring.ai.ollama.init.timeout=10m
+
+# ── PgVector Store ──
+spring.ai.vectorstore.pgvector.index-type=hnsw
+spring.ai.vectorstore.pgvector.distance-type=cosine_distance
+spring.ai.vectorstore.pgvector.dimensions=768
+spring.ai.vectorstore.pgvector.initialize-schema=true
+spring.ai.vectorstore.pgvector.schema-validation=true
+spring.ai.vectorstore.pgvector.table-name=vector_store
+spring.ai.vectorstore.pgvector.max-document-batch-size=100
+
+# ── Indexing ──
+app.indexing.chunk-size=1500
+app.indexing.chunk-overlap=200
+app.indexing.max-file-bytes=102400
+app.github.api-delay-ms=50
+
+# ── Logging ──
+logging.level.org.springframework.security=DEBUG
